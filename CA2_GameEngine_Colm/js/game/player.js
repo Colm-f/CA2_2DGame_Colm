@@ -3,7 +3,7 @@ import Renderer from "../engine/renderer.js";
 import Input from "../engine/input.js";
 import Physics from "../engine/physics.js";
 import ParticleSystem from "../engine/particleSystem.js";
-import PlayerUI from "../game/playerUI";
+import PlayerUI from "../game/playerUI.js";
 
 class Player extends GameObject{
     constructor(x, y, image = null, lives){
