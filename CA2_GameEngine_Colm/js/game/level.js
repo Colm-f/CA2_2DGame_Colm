@@ -6,6 +6,7 @@ import {Images} from "../engine/resources.js";
 import Collectible from "../game/collectible.js";
 import Enemy from "../game/enemy.js";
 import PlayerUI from "../game/playerUI.js";
+import Checkpoint from "../game/checkpoint.js";
 
 class Level extends Game{
     constructor(canvasName){
@@ -54,6 +55,7 @@ class Level extends Game{
             this.addGameObject(e);
         }
         
+        this.addGameObject(new Checkpoint(600, bottom - 290, 30, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
     }
