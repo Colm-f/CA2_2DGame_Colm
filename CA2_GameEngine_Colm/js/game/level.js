@@ -8,14 +8,14 @@ import Enemy from "../game/enemy.js";
 import PlayerUI from "../game/playerUI.js";
 import Checkpoint from "../game/checkpoint.js";
 import Button from "../game/button.js";
-//import Background from "../game/background.js";
+import Background from "../game/background.js";
 
 class Level extends Game{
     constructor(canvasName){
         super(canvasName);
         let bgImg = new Image();
         bgImg.src = "./resources/images/....png";
-//        let bg = new Background(0,0,);
+        let bg = new Background(0,0,);
         this.player = new Player(0, 0, Images.player);
         let bottom = this.canvas.height;
         this.camera.target = this.player;
@@ -64,6 +64,7 @@ class Level extends Game{
         }
         
         this.addGameObject(new Checkpoint(600, bottom - 240, 30, 50, Images.checkpoint));
+        this.addGameObject(new Checkpoint(600, bottom - 290, 30, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
     }
