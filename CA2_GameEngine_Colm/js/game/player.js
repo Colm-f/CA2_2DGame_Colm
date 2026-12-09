@@ -4,6 +4,8 @@ import Input from "../engine/input.js";
 import Physics from "../engine/physics.js";
 import ParticleSystem from "../engine/particleSystem.js";
 import PlayerUI from "../game/playerUI.js";
+import Projectile from "../game/projectile.js";
+import {Images} from "../engine/resources.js";
 
 class Player extends GameObject{
     constructor(x, y, image = null, lives){
@@ -14,7 +16,7 @@ class Player extends GameObject{
         this.direction = -1;
         
         this.isOnPlatform = false;
-        this.jumpForce = 200;
+        this.jumpForce = 350;
         this.isJumping = false;
         this.jumpTime = 1;
         this.jumpTimer = 0;
@@ -22,9 +24,12 @@ class Player extends GameObject{
         this.lives = 3;
         this.tag = "player";
         this.lastStart = {x:x ,y:y};
+        this.fireCoolDown = 0.5;
+        this.fireCount = 0;
     }
     
     update(deltaTime){
+        this.fireCount -= deltaTime;
         let input = this.getComponent(Input);
         let physics = this.getComponent(Physics);
         let renderer = this.getComponent(Renderer);
@@ -47,6 +52,10 @@ class Player extends GameObject{
             this.updateJump(deltaTime);
         }
         
+        if(input.isKeyDown("Enter")){
+            this.fire();
+        }
+        
         let platforms = this.game.gameObjects.filter((obj) => obj.tag === "platform");
         
         for(const p of platforms){
@@ -62,6 +71,17 @@ class Player extends GameObject{
         
         this.checkCollectibles();
         super.update(deltaTime);
+    }
+    
+    fire(){
+        if(this.fireCount <= 0){
+            let rend = this.getComponent(Renderer);
+            let x = this.x + rend.width / 2;
+            let y = this.y + rend.height / 2;
+            let p = new Projectile(x,y,this.direction*-1,25,10,Images.projectile);
+            this.game.addGameObject(p);
+            this.fireCount = this.fireCoolDown;
+    }
     }
     
     checkCollectibles(){
@@ -100,8 +120,9 @@ class Player extends GameObject{
         this.y = this.lastStart.y;
     }
     
-    setCheckPoint(lastPoint){
+    setCheckpoint(lastPoint){
         this.lastStart = lastPoint;
+        console.log("Checkpoint");
     }
 }
 

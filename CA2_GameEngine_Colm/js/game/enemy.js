@@ -1,6 +1,7 @@
 import GameObject from "../engine/gameobject.js";
 import Physics from "../engine/physics.js";
 import Renderer from "../engine/renderer.js";
+import Projectile from "../game/projectile.js";
 
 class Enemy extends GameObject{
     constructor(x,y,w,h,img,maxDistance){
@@ -11,6 +12,7 @@ class Enemy extends GameObject{
         this.direction = 1;
         this.maxDistance = maxDistance;
         this.distanceTravelled = 0;
+        this.health = 3;
     }
     update(deltaTime){
         let phy = this.getComponent(Physics);
@@ -37,6 +39,19 @@ class Enemy extends GameObject{
         
         if(phy.isColliding(player.getComponent(Physics))){
             player.collideWithEnemy();
+        }
+        
+        let projectiles = this.game.gameObjects.filter(obj => obj.tag === "projectile");
+        
+        for(let p of projectiles){
+            if(phy.isColliding(p.getComponent(Physics))){
+                console.log("HIT");
+                this.game.removeGameObject(p);
+                this.health--;
+                if(this.health <= 0){
+                    this.game.removeGameObject(this);
+                }
+            }
         }
         super.update(deltaTime);
     }

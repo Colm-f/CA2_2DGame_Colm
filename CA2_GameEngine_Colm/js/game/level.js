@@ -6,14 +6,23 @@ import {Images} from "../engine/resources.js";
 import Collectible from "../game/collectible.js";
 import Enemy from "../game/enemy.js";
 import PlayerUI from "../game/playerUI.js";
+import Checkpoint from "../game/checkpoint.js";
+import Button from "../game/button.js";
+//import Background from "../game/background.js";
 
 class Level extends Game{
     constructor(canvasName){
         super(canvasName);
+        let bgImg = new Image();
+        bgImg.src = "./resources/images/....png";
+//        let bg = new Background(0,0,);
         this.player = new Player(0, 0, Images.player);
         let bottom = this.canvas.height;
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, this.canvas.height, 3000, this.canvas.height);
+        
+        let pauseButton = new Button(this.canvas.width - 120, 10, 100, 20, 'yellow', "Pause");
+        this.addGameObject(pauseButton);
         
         let platforms = [
             //x, y, width, height, colour , image
@@ -54,6 +63,7 @@ class Level extends Game{
             this.addGameObject(e);
         }
         
+        this.addGameObject(new Checkpoint(600, bottom - 240, 30, 50, Images.checkpoint));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
     }

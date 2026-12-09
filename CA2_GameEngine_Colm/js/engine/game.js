@@ -23,6 +23,7 @@ class Game {
     window.addEventListener('resize', () => this.resizeCanvas());
     // Instantiate a new camera without a target and with dimensions equal to the canvas size.
     this.camera = new Camera(null, this.canvas.width, this.canvas.height);
+    this.pause = false;
   }
 
   // This method resizes the canvas to fill the window, with a small margin.
@@ -30,7 +31,13 @@ class Game {
     this.canvas.width = window.innerWidth - 50;
     this.canvas.height = window.innerHeight - 50;
   }
-
+  pauseGame() {
+    this.pause = !this.pause;
+    if (!this.pause) {
+      this.update();
+      this.camera.update();
+    }
+  }
 
     hide(event) {
         this.pause = !this.pause;
@@ -48,14 +55,21 @@ class Game {
   gameLoop(currentFrameTime) {
     // Calculate the time passed since the last frame.
     this.deltaTime = (currentFrameTime - this.lastFrameTime) / 1000;
+    
+    if(this.lastFrameTime !== 0)
+    {
+      if(!this.pause)
+      {
+        this.update();
+        this.camera.update();
+      }
+      this.draw();
+    }
+
     // Update the last frame time.
     this.lastFrameTime = currentFrameTime;
-
     // Update all game objects and the camera.
-    this.update();
-    this.camera.update();
-    // Draw the game objects on the canvas.
-    this.draw();
+    
 
     // Request the next animation frame, which will call this method again.
     requestAnimationFrame((timestamp) => this.gameLoop(timestamp));
