@@ -1,6 +1,11 @@
 # CA2\_2DGame\_Colm
 
 
+**Description:**
+
+Play as Zird the lizard and try to collect orbs while avoiding and destroying the evil Homers.
+
+
 
 **How to play the game:**
 
