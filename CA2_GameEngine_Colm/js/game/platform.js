@@ -14,14 +14,7 @@ class Platform extends GameObject{
     }
     
     update(deltaTime){
-        this.timer1 += deltaTime;
-        if(this.timer1 > this.moveTime1){
-            const physics = this.getComponent(Physics);
-            physics.velocity.y *= -1;
-            this.timer1 = 0;
-        }
         
-        super.update(deltaTime);
     }
 }
 

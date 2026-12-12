@@ -6,7 +6,9 @@ const Images = {
   tile: new Image(),
   checkpoint: new Image(),
   projectile: new Image(),
-  background: new Image()
+  background: new Image(),
+  startBackground: new Image(),
+  deathScreen: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -22,9 +24,11 @@ Images.tile.src = './resources/images/platformGround.png';
 // Set the source of the enemy image.
 Images.enemy.src = './resources/images/enemy/evil homer.png'; // Update the image path
 Images.background.src = './resources/images/city.png';
+Images.startBackground.src = './resources/images/cityStart.png';
+Images.deathScreen.src = './resources/images/death.png';
 
 Images.collectible.src = "./resources/images/collectible/orb.png";
-Images.checkpoint.src = "./resources/images/Loli_1_V1.png";
+Images.checkpoint.src = "./resources/images/checkpoint1.png";
 Images.projectile.src = "./resources/images/hammer-flying.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles };

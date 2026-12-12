@@ -6,11 +6,13 @@ import ParticleSystem from "../engine/particleSystem.js";
 import PlayerUI from "../game/playerUI.js";
 import Projectile from "../game/projectile.js";
 import {Images} from "../engine/resources.js";
+import Death from "../game/death.js";
+import MovingPlatform from "../game/movingPlatform.js";
 
 class Player extends GameObject{
     constructor(x, y, image = null, lives){
         super(x, y);
-        this.addComponent(new Renderer('blue', 35, 50, image));
+        this.addComponent(new Renderer('blue', 60, 60, image));
         this.addComponent(new Input());
         this.addComponent(new Physics({x:0, y:0},{x:0, y:0}));//uses default value for gravity now
         this.direction = -1;
@@ -26,6 +28,8 @@ class Player extends GameObject{
         this.lastStart = {x:x ,y:y};
         this.fireCoolDown = 0.5;
         this.fireCount = 0;
+        this.speed = 200;
+        this.orbs = 0;
     }
     
     update(deltaTime){
@@ -33,12 +37,12 @@ class Player extends GameObject{
         let input = this.getComponent(Input);
         let physics = this.getComponent(Physics);
         let renderer = this.getComponent(Renderer);
-        if(input.isKeyDown("ArrowLeft") || input.isKeyDown("KeyA")){
-            physics.velocity.x = -100;
+        if(input.isKeyDown("ArrowLeft") || input.isKeyDown('KeyA')){
+            physics.velocity.x = -this.speed;
             this.direction = 1;
         }
-        else if(input.isKeyDown("ArrowRight" || input.isKeyDown("KeyD"))){
-            physics.velocity.x = 100;
+        else if(input.isKeyDown("ArrowRight" || input.isKeyDown('KeyD'))){
+            physics.velocity.x = this.speed;
             this.direction = -1;
         }
         else{
@@ -58,12 +62,25 @@ class Player extends GameObject{
         
         let platforms = this.game.gameObjects.filter((obj) => obj.tag === "platform");
         
+        let movingPlatforms = this.game.gameObjects.filter((obj) => obj.tag === "movingPlatform");
+        
         for(const p of platforms){
             if(physics.isColliding(p.getComponent(Physics))){
                 if(!this.isJumping){
                     physics.velocity.y = 0;
                     physics.acceleration.y = 0;
                     this.y = p.y - renderer.height;
+                    this.isOnPlatform = true;
+                }
+            }
+        }
+        
+        for(const mp of movingPlatforms){
+            if(physics.isColliding(mp.getComponent(Physics))){
+                if(!this.isJumping){
+                    physics.velocity.y = 0;
+                    physics.acceleration.y = 0;
+                    this.y = mp.y - renderer.height;
                     this.isOnPlatform = true;
                 }
             }
@@ -81,7 +98,7 @@ class Player extends GameObject{
             let p = new Projectile(x,y,this.direction*-1,25,10,Images.projectile);
             this.game.addGameObject(p);
             this.fireCount = this.fireCoolDown;
-    }
+        }
     }
     
     checkCollectibles(){
@@ -89,10 +106,10 @@ class Player extends GameObject{
         let collectibles = this.game.gameObjects.filter (obj => obj.tag === "collectible");
         for(const c of collectibles){
             if(physics.isColliding(c.getComponent(Physics))){
-                let ps = new ParticleSystem(c.x, c.y, 'red', 2000, 10, 1);
+                let ps = new ParticleSystem(c.x, c.y, 'yellow', 200, 7, 1);
                 this.game.addGameObject(ps);
                 this.game.removeGameObject(c);
-                this.score += 10;
+                this.score += 1;
                 console.log(this.score);
             }
         }
@@ -118,6 +135,16 @@ class Player extends GameObject{
         this.lives--;
         this.x = this.lastStart.x;
         this.y = this.lastStart.y;
+        
+        if(this.lives <= 0){
+            this.die();
+        }
+    }
+    
+    die(){
+        let dead = new Death('gameCanvas');
+        dead.start();
+        document.removeEventListener('click', this.handler, false);
     }
     
     setCheckpoint(lastPoint){
