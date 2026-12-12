@@ -15,6 +15,8 @@ class Projectile extends GameObject{
         this.timer1 = 0;
         this.moveTime1 = 1;
     }
+    
+    //projectiles bounce as a unique feature, similar to how the moving platforms and collectibles move
     update(deltaTime){
         this.timeCount += deltaTime;
         if(this.timeCount >= this.timer){

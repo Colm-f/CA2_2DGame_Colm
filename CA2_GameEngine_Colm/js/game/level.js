@@ -57,11 +57,7 @@ class Level extends Game{
             
             new Collectible(1200, bottom - 500, 30, 30, 'yellow', Images.collectible),
             new Collectible(1250, bottom - 500, 30, 30, 'yellow', Images.collectible),
-            new Collectible(1300, bottom - 500, 30, 30, 'yellow', Images.collectible),
-            
-            new Collectible(110, bottom - 650, 30, 30, 'yellow', Images.collectible),
-            new Collectible(100, bottom - 650, 30, 30, 'yellow', Images.collectible),
-            new Collectible(90, bottom - 650, 30, 30, 'yellow', Images.collectible)
+            new Collectible(1300, bottom - 500, 30, 30, 'yellow', Images.collectible)
         ];
         
         for(const c of collectibles){

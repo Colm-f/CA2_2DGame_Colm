@@ -13,6 +13,7 @@ class MovingPlatform extends GameObject{
         this.moveTime1 = 1;
     }
     
+    //similar to how the collectibles move up and down, but with more speed
     update(deltaTime){
         this.timer1 += deltaTime;
         if(this.timer1 > this.moveTime1){

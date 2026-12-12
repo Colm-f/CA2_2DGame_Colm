@@ -16,6 +16,7 @@ class Checkpoint extends GameObject{
         let physics = this.getComponent(Physics);
         let player = this.game.gameObjects.filter(obj => obj.tag === "player")[0];
         
+        //after player collides with the checkpoint, it changes to another image to show that it has been utilized
         if(physics.isColliding(player.getComponent(Physics))){
             player.setCheckpoint({x: this.x, y: this.y});
             this.getComponent(Renderer).image.src = "./resources/images/checkpoint2.png";

@@ -75,6 +75,7 @@ class Player extends GameObject{
             }
         }
         
+        //different loop for moving platforms, which are a different class from normal platforms
         for(const mp of movingPlatforms){
             if(physics.isColliding(mp.getComponent(Physics))){
                 if(!this.isJumping){
@@ -90,6 +91,7 @@ class Player extends GameObject{
         super.update(deltaTime);
     }
     
+    //when enter is pressed, the player fires a projectile which can damage enemies
     fire(){
         if(this.fireCount <= 0){
             let rend = this.getComponent(Renderer);
@@ -141,6 +143,7 @@ class Player extends GameObject{
         }
     }
     
+    //when players lives are at 0, death screen shows (does not work)
     die(){
         let dead = new Death('gameCanvas');
         dead.start();
